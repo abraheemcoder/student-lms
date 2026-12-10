@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import notFoundMiddleware from "./middlewares/notFound.middleware.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
+import routes from "./routes/index.js";
 
 const app = express();
 
@@ -16,6 +17,8 @@ app.get("/", (req, res) => {
     message: "Student LMS API is running",
   });
 });
+
+app.use("/api/v1", routes);
 
 // check unknown routes middleware
 app.use(notFoundMiddleware);

@@ -1,4 +1,4 @@
-const successResponse = (res, statusCode, message, data = null) => {
+const successResponse = (res, { statusCode = 200, message, data = null }) => {
   return res.status(statusCode).json({
     status: true,
     message,

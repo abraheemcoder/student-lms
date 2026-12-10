@@ -4,9 +4,10 @@
 > **Package:** `student-lms-api`  
 > **Root folder:** `Project_01 - Student lms`  
 > **Backend:** Node.js, Express 5, MongoDB, Mongoose  
+> **Language:** JavaScript (ES Modules)  
 > **Architecture:** Modular Monolith  
 > **API prefix:** `/api/v1`  
-> **Current phase:** Backend Foundation  
+> **Current phase:** Student Signup  
 > **Frontend:** Planned after the initial backend implementation.
 
 ---
@@ -25,7 +26,7 @@ The project will support:
 - Student assignment submissions.
 - Trainer and admin submission reviews.
 
-The backend is being developed first. Frontend development will begin after the initial backend features are implemented and tested.
+The backend is being developed first. Frontend development will begin after the initial backend features are implemented and manually tested.
 
 ## 2. Technology Stack
 
@@ -38,10 +39,10 @@ The backend is being developed first. Frontend development will begin after the 
 - Mongoose
 - dotenv
 - CORS
+- Argon2
 
 ### Installed dependencies for planned features
 
-- Argon2 — password hashing.
 - jose — JWT authentication.
 - Nodemailer — email delivery.
 - express-rate-limit — request rate limiting.
@@ -97,19 +98,21 @@ src/
 │       ├── user.service.js
 │       └── user.validation.js
 │
+├── routes/
+│   └── index.js
+│
 ├── shared/
 │   └── utils/
-│       └── apiResponse.js
+│       ├── errorResponse.js
+│       └── successResponse.js
 │
 ├── app.js
 └── server.js
 ```
 
-The module files are currently placeholders and have not yet been implemented.
+The auth controller, auth routes, and user model have been implemented. The other listed module files are currently placeholders.
 
-## 4. Foundation Progress
-
-### Project configuration
+## 4. Project Configuration Progress
 
 - [x] Node.js project initialized.
 - [x] Package name configured as `student-lms-api`.
@@ -125,57 +128,21 @@ The module files are currently placeholders and have not yet been implemented.
 - [x] Git repository initialized.
 - [x] `.gitignore` created.
 - [x] `.env.example` created.
+- [x] `npm run check` passed according to the latest user verification.
 
-### Application foundation
+## 5. Application Foundation
 
-- [x] Express application created in `src/app.js`.
+### Express application
+
+File: `src/app.js`
+
+- [x] Express application created.
 - [x] JSON request parsing configured.
-- [x] CORS middleware configured.
+- [x] CORS middleware registered.
 - [x] Basic health-check route created.
-- [x] Not-found middleware created.
-- [x] Central error middleware created.
-- [x] Reusable success-response function created.
-- [x] MongoDB connection function created.
-- [x] Server startup function created.
-- [x] Database connection is awaited before starting the server.
-
-### Verification still required
-
-- [ ] Review and clean `.gitignore` future-file entries.
-- [ ] Change `.env.example` database name from `lernzora` to `student-lms`.
-- [ ] Confirm local `.env` configuration.
-- [ ] Confirm MongoDB service or Atlas connection.
-- [ ] Run the server successfully.
-- [ ] Test health-check route in Postman.
-- [ ] Test unknown-route response in Postman.
-- [ ] Test error middleware.
-- [ ] Run `npm run check` and fix any issues.
-
-**Important:** Source code being present does not mean it has passed runtime testing.
-
-## 5. Reusable Functions and Middleware
-
-### Success response
-
-File: `src/shared/utils/apiResponse.js`
-
-Current implementation:
-
-- [x] Reusable success-response function.
-- [x] Supports HTTP status code.
-- [x] Supports response message.
-- [x] Supports response data.
-- [ ] Test it through a controller.
-
-Current response format:
-
-```json
-{
-  "status": true,
-  "message": "Operation successful",
-  "data": null
-}
-```
+- [x] Main API router registered at `/api/v1`.
+- [x] Not-found middleware registered.
+- [x] Central error middleware registered.
 
 ### Not-found middleware
 
@@ -183,8 +150,8 @@ File: `src/middlewares/notFound.middleware.js`
 
 - [x] Detects unmatched routes.
 - [x] Creates a 404 error.
-- [x] Passes the error to the central error middleware.
-- [ ] Test using Postman.
+- [x] Passes the error to central error middleware.
+- [x] Unknown-route behavior tested successfully.
 
 ### Central error middleware
 
@@ -194,38 +161,109 @@ File: `src/middlewares/error.middleware.js`
 - [x] Handles HTTP status codes.
 - [x] Provides a default 500 response.
 - [x] Checks whether response headers have already been sent.
-- [ ] Test normal and unexpected errors.
+- [x] Uses a consistent error response format.
+
+### Server and database
+
+Files:
+- `src/server.js`
+- `src/config/database.js`
+
+- [x] dotenv configuration loaded.
+- [x] Mongoose connection function created.
+- [x] MongoDB connection uses `MONGODB_URI`.
+- [x] Database connection errors are caught and rethrown.
+- [x] Database connection is awaited before starting the server.
+- [x] Server startup error handling added.
+- [x] MongoDB connection verified successfully.
+- [x] Server startup verified successfully.
+
+### Foundation verification
+
+- [x] Server starts successfully.
+- [x] MongoDB connects successfully.
+- [x] Health-check endpoint tested in Postman.
+- [x] Unknown-route endpoint tested in Postman.
+- [x] `npm run check` passed.
+
+**Feature 1 — Complete Server and Database Setup: COMPLETE.**
+
+## 6. Reusable Response Utilities
+
+### Success response
+
+File: `src/shared/utils/successResponse.js`
+
+- [x] Reusable success-response function created.
+- [x] Supports HTTP status code.
+- [x] Supports response message.
+- [x] Supports response data.
+- [x] Used in the signup controller.
+
+Response format:
+
+```json
+{
+  "status": true,
+  "message": "Operation successful",
+  "data": null
+}
+```
+
+### Error response
+
+File: `src/shared/utils/errorResponse.js`
+
+- [x] Reusable error creation function created.
+- [x] Supports HTTP status code.
+- [x] Supports error message.
+- [x] Used in the signup controller.
+- [x] Works with the central error middleware.
+
+Current function signature:
+
+```javascript
+errorResponse(statusCode, message)
+```
+
+Example:
+
+```javascript
+throw errorResponse(400, "All fields are required");
+```
+
+The helper creates an Error object and attaches the HTTP status code. The central error middleware sends the HTTP response.
 
 ### Response consistency
 
-The current project uses `status` as the response boolean key. Keep this format consistent across success and error responses.
+The project uses `status` as the response boolean key.
 
-## 6. Server and Database
+- Success: `status: true`
+- Error: `status: false`
 
-### Database connection
+Keep this response format consistent throughout the backend.
 
-File: `src/config/database.js`
+## 7. Environment Variables
 
-- [x] Mongoose imported.
-- [x] Reusable `connectDB()` function created.
-- [x] MongoDB connection uses `MONGODB_URI`.
-- [x] Connection errors are caught and rethrown.
-- [ ] Verify successful database connection locally.
+File: `.env.example`
 
-### Server startup
+Current variables include:
 
-File: `src/server.js`
+- `NODE_ENV`
+- `PORT`
+- `API_PREFIX`
+- `MONGODB_URI`
+- `CORS_ORIGIN`
+- `JWT_SECRET`
+- `JWT_ACCESS_EXPIRES_IN`
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_USER`
+- `SMTP_PASS`
+- `EMAIL_FROM`
+- `OTP_EXPIRES_IN_MINUTES`
 
-- [x] dotenv configuration loaded.
-- [x] Express application imported.
-- [x] Database connection imported.
-- [x] Database connection awaited before listening.
-- [x] Server startup error handling added.
-- [ ] Verify server startup locally.
-
-### Environment variables
-
-Expected local `.env`:
+Local development configuration should use the intended database:
 
 ```env
 NODE_ENV=development
@@ -237,17 +275,22 @@ MONGODB_URI=mongodb://127.0.0.1:27017/student-lms
 CORS_ORIGIN=http://localhost:5173
 ```
 
-Do not commit `.env` or real credentials.
+**Remaining configuration review:**
 
-## 7. User Roles and Permissions
+- [ ] Put the local MongoDB URI in `.env.example` as a safe development example.
+- [ ] Confirm the local `.env` has the correct database URI.
+- [ ] Later, configure CORS to use the `CORS_ORIGIN` environment variable. The current `cors()` call does not use that variable yet.
+- [ ] Keep real credentials and secrets out of Git.
+
+## 8. User Roles and Permissions
 
 Three roles:
 
-| Role    | Permissions                                                                            |
-| ------- | -------------------------------------------------------------------------------------- |
-| Student | Register, verify email, log in and use student features.                               |
-| Trainer | Create and manage own assignments and review submissions for own assignments.          |
-| Admin   | Manage users, promote students to trainers and manage all assignments and submissions. |
+| Role | Permissions |
+|---|---|
+| Student | Register, verify email, log in and use student features. |
+| Trainer | Create and manage own assignments and review submissions for own assignments. |
+| Admin | Manage users, promote students to trainers and manage all assignments and submissions. |
 
 Business rules:
 
@@ -260,11 +303,11 @@ Business rules:
 - Admins can review all submissions.
 - Students can access only their own submissions.
 
-## 8. Backend Development Roadmap
+## 9. Backend Development Roadmap
 
 ### Feature 1 — Complete Server and Database Setup
 
-**Status: IMPLEMENTED — TESTING PENDING**
+**Status: COMPLETE**
 
 - [x] Express application.
 - [x] Database connection function.
@@ -272,47 +315,112 @@ Business rules:
 - [x] Health-check route.
 - [x] Not-found middleware.
 - [x] Error middleware.
-- [x] Local server test.
-- [x] MongoDB connection test.
-- [ ] Postman verification.
+- [x] MongoDB connection verified.
+- [x] Server startup verified.
+- [x] Health-check tested in Postman.
+- [x] Unknown-route tested in Postman.
+- [x] Project checks passed.
 
 ### Feature 2 — User Model
 
-**Status: NOT STARTED**
+**Status: IMPLEMENTED — MODEL TESTING PENDING**
 
-- [ ] Understand Mongoose schemas and models.
-- [ ] Create User schema.
-- [ ] Add full name.
-- [ ] Add email.
-- [ ] Add password hash.
-- [ ] Add role.
-- [ ] Add email verification status.
-- [ ] Configure required fields and basic validation.
-- [ ] Configure unique email index.
-- [ ] Test saving and retrieving a user.
+File: `src/modules/users/user.model.js`
+
+- [x] Understand basic Mongoose schema and model concepts.
+- [x] Create User schema.
+- [x] Add `fullName`.
+- [x] Add `email`.
+- [x] Add `password`.
+- [x] Add `role`.
+- [x] Add `isEmailVerified`.
+- [x] Configure required fields.
+- [x] Configure basic field validation.
+- [x] Configure unique email index.
+- [x] Configure `timestamps: true`.
+- [x] Configure password field with `select: false`.
+- [ ] Test saving a user.
+- [ ] Test retrieving a user.
+- [ ] Verify password is excluded from normal query results.
+- [ ] Verify duplicate email is rejected by MongoDB.
 
 ### Feature 3 — Student Signup
 
-**Status: NOT STARTED**
+**Status: IMPLEMENTED — CODE REVIEW AND POSTMAN TESTING PENDING**
 
-- [ ] Understand request body and controller flow.
-- [ ] Create signup route.
-- [ ] Validate required fields.
-- [ ] Validate email.
-- [ ] Validate password.
-- [ ] Check duplicate email.
-- [ ] Hash password using Argon2.
-- [ ] Create student in MongoDB.
-- [ ] Set email verification status to false.
-- [ ] Return safe user information.
-- [ ] Test using Postman.
+Files:
+
+- `src/modules/auth/auth.controller.js`
+- `src/modules/auth/auth.routes.js`
+- `src/routes/index.js`
+- `src/shared/utils/errorResponse.js`
+- `src/shared/utils/successResponse.js`
+
+Implemented:
+
+- [x] Create signup controller.
+- [x] Create signup route.
+- [x] Register auth routes in the main router.
+- [x] Use `/api/v1/auth/signup`.
+- [x] Validate required fields.
+- [x] Validate input types.
+- [x] Normalize full name and email.
+- [x] Validate full name length.
+- [x] Validate email format.
+- [x] Validate minimum password length.
+- [x] Check for an existing email.
+- [x] Hash password using Argon2.
+- [x] Create user in MongoDB.
+- [x] Use student as the default role.
+- [x] Set email verification status to false.
+- [x] Return safe user information.
+- [x] Use reusable success response.
+- [x] Use reusable error response with central error middleware.
+- [x] Handle MongoDB duplicate-key error code `11000`.
+
+**Code review issue to fix before Postman testing:**
+
+In `auth.controller.js`, the `catch` block handles duplicate-key errors but currently does not rethrow other errors.
+
+Add `throw error;` after the duplicate-key condition:
+
+```javascript
+} catch (error) {
+  if (error.code === 11000) {
+    throw errorResponse(409, "Email is already registered");
+  }
+
+  throw error;
+}
+```
+
+Without this fix, unexpected database errors can be swallowed and the request may remain unanswered.
+
+**Additional model review note:**
+
+The User schema currently has `minlength: 8` on the password field. Signup already validates the original password before hashing it. Since the database stores the Argon2 hash, consider removing this schema-level password `minlength` rule to avoid confusing validation of the stored hash with validation of the user's original password.
+
+**Remaining signup tasks:**
+
+- [ ] Fix the error-handling issue described above.
+- [ ] Run `npm run check`.
+- [ ] Test valid signup → 201 Created.
+- [ ] Test missing fields → 400 Bad Request.
+- [ ] Test invalid email → 400 Bad Request.
+- [ ] Test short password → 400 Bad Request.
+- [ ] Test duplicate email → 409 Conflict.
+- [ ] Test that sending `role: "admin"` still creates a student.
+- [ ] Verify the password is hashed in MongoDB.
+- [ ] Verify the password is not included in the API response.
+- [ ] Verify `isEmailVerified` is false.
+- [ ] Verify the user is saved in MongoDB.
 
 ### Feature 4 — Email Verification Using OTP
 
 **Status: NOT STARTED**
 
 - [ ] Understand OTP generation.
-- [ ] Generate secure OTP.
+- [ ] Generate a secure OTP.
 - [ ] Store hashed OTP.
 - [ ] Configure OTP expiration.
 - [ ] Configure Nodemailer.
@@ -331,6 +439,7 @@ Business rules:
 - [ ] Create login route.
 - [ ] Validate email and password.
 - [ ] Find user in MongoDB.
+- [ ] Retrieve password using `.select("+password")`.
 - [ ] Check email verification.
 - [ ] Compare password using Argon2.
 - [ ] Understand JWT fundamentals.
@@ -395,24 +504,27 @@ Business rules:
 - [ ] Allow trainers and admins.
 - [ ] Test using Postman.
 
-## 9. Initial API Endpoint Plan
+## 10. Initial API Endpoint Plan
 
-| Method | Endpoint                                         | Access        |
-| ------ | ------------------------------------------------ | ------------- |
-| POST   | `/api/v1/auth/signup`                            | Public        |
-| POST   | `/api/v1/auth/verify-email`                      | Public        |
-| POST   | `/api/v1/auth/resend-otp`                        | Public        |
-| POST   | `/api/v1/auth/login`                             | Public        |
-| POST   | `/api/v1/auth/forgot-password`                   | Public        |
-| POST   | `/api/v1/auth/reset-password`                    | Public        |
-| POST   | `/api/v1/auth/change-password`                   | Authenticated |
-| PATCH  | `/api/v1/admin/users/:userId/promote-to-trainer` | Admin         |
-| POST   | `/api/v1/assignments`                            | Trainer/Admin |
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/v1/auth/signup` | Public |
+| POST | `/api/v1/auth/verify-email` | Public |
+| POST | `/api/v1/auth/resend-otp` | Public |
+| POST | `/api/v1/auth/login` | Public |
+| POST | `/api/v1/auth/forgot-password` | Public |
+| POST | `/api/v1/auth/reset-password` | Public |
+| POST | `/api/v1/auth/change-password` | Authenticated |
+| PATCH | `/api/v1/admin/users/:userId/promote-to-trainer` | Admin |
+| POST | `/api/v1/assignments` | Trainer/Admin |
 
-## 10. Security Requirements
+## 11. Security Requirements
 
 - [ ] Never store plaintext passwords.
-- [ ] Hash passwords using Argon2.
+- [x] Hash signup passwords using Argon2.
+- [x] Exclude password from normal user query results.
+- [x] Do not return password in signup response.
+- [x] Do not accept public role selection during signup.
 - [ ] Never store plaintext OTPs.
 - [ ] Enforce OTP expiration and attempt limits.
 - [ ] Prevent OTP reuse.
@@ -426,26 +538,41 @@ Business rules:
 
 Security features will be introduced step by step as their related concepts are learned.
 
-## 11. Postman Testing Plan
+## 12. Postman Testing Plan
 
 ### Server and middleware
 
-- [ ] Test health-check endpoint.
-- [ ] Test unknown route.
-- [ ] Test error response.
+- [x] Test health-check endpoint.
+- [x] Test unknown route.
+- [ ] Test a normal error response.
 - [ ] Test success response format.
 
-### Authentication
+### User model and signup
 
+- [ ] Create and save a user.
+- [ ] Retrieve a user.
+- [ ] Verify password is excluded by default.
 - [ ] Signup with valid data.
 - [ ] Signup with missing fields.
+- [ ] Signup with invalid input types.
 - [ ] Signup with invalid email.
 - [ ] Signup with weak password.
 - [ ] Signup with duplicate email.
+- [ ] Verify role remains student if client sends another role.
+- [ ] Verify password is hashed.
+- [ ] Verify password is not returned in the response.
+- [ ] Verify email verification status is false.
+
+### Email verification
+
 - [ ] Verify correct OTP.
 - [ ] Reject incorrect OTP.
 - [ ] Reject expired OTP.
 - [ ] Resend OTP.
+- [ ] Prevent OTP reuse.
+
+### Login and password management
+
 - [ ] Login with correct credentials.
 - [ ] Reject incorrect credentials.
 - [ ] Reject login before email verification.
@@ -472,7 +599,7 @@ Security features will be introduced step by step as their related concepts are 
 
 Automated testing is planned for a later stage. Manual Postman testing is the first testing milestone.
 
-## 12. Later Development
+## 13. Later Development
 
 - Assignment listing and details.
 - Assignment editing and archiving.
@@ -487,7 +614,22 @@ Automated testing is planned for a later stage. Manual Postman testing is the fi
 - API documentation.
 - Deployment and production configuration.
 
-## 13. Frontend Plan
+### Submission business rules
+
+- Trainers may review submissions only for assignments they created.
+- Admins may review all submissions.
+- Students can access only their own submissions.
+- Each student has one submission record per assignment.
+- Rejected submissions can be updated repeatedly in the same record.
+- Updating a rejected submission resets its status to pending and clears previous review feedback, reviewer, and review date.
+- Approved submissions are locked.
+- A submission requires a source code URL, live demo URL, and description.
+- Late submissions are accepted and automatically marked late.
+- Important changes and reviews should be audited.
+
+Automated testing is deferred until after the initial manual Postman testing.
+
+## 14. Frontend Plan
 
 Frontend development starts after the initial backend API is implemented and manually tested.
 
@@ -511,7 +653,7 @@ Initial frontend features:
 - Trainer dashboard.
 - Admin dashboard.
 
-## 14. Development Rules
+## 15. Development Rules
 
 1. Build one feature at a time.
 2. Understand the concept before using it.
@@ -525,6 +667,8 @@ Initial frontend features:
 10. Test endpoints with Postman.
 11. Fix failed tests before moving forward.
 12. Update this document after each completed feature.
+13. Do not introduce advanced tools before learning the fundamentals.
+14. Keep implementation, code review, and manual testing as separate completion checkpoints.
 
 **Completion rule:** A feature is marked COMPLETE only after implementation, code review, and required manual tests have passed.
 
@@ -532,21 +676,32 @@ Initial frontend features:
 
 ## Current Overall Status
 
-| Area                         | Status                                    |
-| ---------------------------- | ----------------------------------------- |
-| Project configuration        | Configured                                |
-| Express application          | Implemented                               |
-| MongoDB connection code      | Implemented, runtime verification pending |
-| Server startup               | Implemented, runtime verification pending |
-| Reusable response function   | Implemented                               |
-| Error middleware             | Implemented                               |
-| Not-found middleware         | Implemented                               |
-| User model                   | Not started                               |
-| Signup and authentication    | Not started                               |
-| OTP verification             | Not started                               |
-| Admin and trainer management | Not started                               |
-| Assignment creation          | Not started                               |
-| Postman testing              | Pending                                   |
-| Frontend                     | Planned                                   |
+| Area | Status |
+|---|---|
+| Project configuration | Configured |
+| Express application | Implemented and tested |
+| MongoDB connection | Implemented and verified |
+| Server startup | Implemented and verified |
+| Not-found middleware | Implemented and tested |
+| Central error middleware | Implemented |
+| Success response utility | Implemented |
+| Error response utility | Implemented |
+| User model | Implemented; model tests pending |
+| Student signup | Implemented; code fix and Postman tests pending |
+| OTP verification | Not started |
+| Login | Not started |
+| Password reset | Not started |
+| Initial admin creation | Not started |
+| Trainer promotion | Not started |
+| Assignment creation | Not started |
+| Submission management | Planned |
+| Frontend | Planned |
 
-**Next task:** Run the server, verify the MongoDB connection, and test the health-check and middleware responses in Postman. Then build the User model.
+**Immediate next task:**
+
+1. Fix the missing `throw error;` in the signup controller's catch block.
+2. Remove or reconsider the password `minlength` rule on the stored hash field.
+3. Run `npm run check`.
+4. Test the signup endpoint and all listed signup scenarios in Postman.
+5. Mark Feature 2 and Feature 3 complete only after their required tests pass.
+6. Move to Feature 4 — Email Verification Using OTP.
