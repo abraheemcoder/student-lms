@@ -6,314 +6,434 @@
 > **Backend:** Node.js, Express 5, MongoDB, Mongoose  
 > **Architecture:** Modular Monolith  
 > **API prefix:** `/api/v1`  
-> **Current phase:** Backend Foundation & Authentication  
-> **Today's target:** Complete core backend features and Postman testing before 4:00 AM.  
-> **Frontend:** Planned for tomorrow.
+> **Current phase:** Backend Foundation  
+> **Frontend:** Planned after the initial backend implementation.
 
 ---
 
 ## 1. Project Overview
 
-The Student LMS API is the backend for a Learning Management System.
+Student LMS API is the backend for a Learning Management System.
 
-The initial implementation focuses on:
+The project will support:
 
 - Student registration and authentication.
 - Email verification using OTP.
 - Password management.
 - Admin and trainer role management.
-- Assignment creation.
-- Secure API authorization.
+- Assignment creation and management.
+- Student assignment submissions.
+- Trainer and admin submission reviews.
 
-The frontend will be developed separately after the initial backend features are implemented and tested.
+The backend is being developed first. Frontend development will begin after the initial backend features are implemented and tested.
 
 ## 2. Technology Stack
 
-### Backend
+### Currently used
 
 - Node.js
 - Express 5
 - JavaScript (ES Modules)
-
-### Database
-
 - MongoDB
 - Mongoose
-
-### Validation and Security
-
-- Zod
-- Argon2id
-- jose (JWT)
-- Helmet
+- dotenv
 - CORS
-- express-rate-limit
 
-### Email
+### Installed dependencies for planned features
 
-- Nodemailer
-- SMTP
+- Argon2 — password hashing.
+- jose — JWT authentication.
+- Nodemailer — email delivery.
+- express-rate-limit — request rate limiting.
+- Zod — request validation (learn and introduce later).
+- Helmet — HTTP security headers (introduce later).
+- Pino and pino-http — logging (introduce later).
 
-### Logging
+**Learning rule:** Introduce tools and concepts when they become necessary. Do not add advanced abstractions before understanding the fundamentals.
 
-- Pino
-- pino-http
-
-### Development Tools
+### Development tools
 
 - ESLint
 - Prettier
 - Git and GitHub
 - Postman
 
-## 3. Current Project Foundation
-
-### Configured or present in uploaded project
-
-- [x] Node.js project initialized.
-- [x] ES Modules enabled.
-- [x] Package name set to `student-lms-api`.
-- [x] Production dependencies declared.
-- [x] Development dependencies declared.
-- [x] `package-lock.json` present.
-- [x] Development and production scripts configured.
-- [x] Prettier configuration created.
-- [x] ESLint flat configuration created.
-- [x] `.gitignore` created.
-- [x] `.env.example` created.
-- [x] Git repository initialized.
-- [x] Initial project folders created.
-
-### Foundation issues still requiring correction
-
-- [ ] Fix `format:check` script (`prettier --check .`).
-- [ ] Remove `PROJECT_PROGRESS.md` from `.gitignore`.
-- [ ] Rename `src/shared/utilis/` to `src/shared/utils/`.
-- [ ] Verify lint and formatting commands.
-- [ ] Verify actual `.env` configuration locally.
-- [ ] Verify MongoDB connectivity.
-- [ ] Implement and review application source files.
-
-**Important:** Configuration files and folders being present does not mean the application is implemented or working.
-
-## 4. Application Architecture
-
-Planned modular structure:
+## 3. Current Project Structure
 
 ```text
 src/
 ├── config/
-│   ├── env.js
-│   ├── database.js
-│   └── cors.js
-│
-├── modules/
-│   ├── auth/
-│   ├── users/
-│   ├── assignments/
-│   └── submissions/
+│   └── database.js
 │
 ├── middlewares/
-│   ├── authenticate.js
-│   ├── authorize.js
-│   ├── validate-request.js
-│   ├── not-found.js
-│   └── error-handler.js
+│   ├── error.middleware.js
+│   └── notFound.middleware.js
 │
-├── routes/
-│   └── index.js
+├── modules/
+│   ├── assignments/
+│   │   ├── assignment.controller.js
+│   │   ├── assignment.model.js
+│   │   ├── assignment.routes.js
+│   │   ├── assignment.service.js
+│   │   └── assignment.validation.js
+│   │
+│   ├── auth/
+│   │   ├── auth.controller.js
+│   │   ├── auth.routes.js
+│   │   ├── auth.service.js
+│   │   └── auth.validation.js
+│   │
+│   ├── submissions/
+│   │   ├── submission.controller.js
+│   │   ├── submission.model.js
+│   │   ├── submission.routes.js
+│   │   ├── submission.service.js
+│   │   └── submission.validation.js
+│   │
+│   └── users/
+│       ├── user.controller.js
+│       ├── user.model.js
+│       ├── user.routes.js
+│       ├── user.service.js
+│       └── user.validation.js
 │
 ├── shared/
-│   ├── constants/
-│   ├── errors/
-│   ├── responses/
-│   ├── services/
 │   └── utils/
+│       └── apiResponse.js
 │
 ├── app.js
 └── server.js
 ```
 
-Each module should separate:
+The module files are currently placeholders and have not yet been implemented.
 
-- Model: database structure and indexes.
-- Validation: request validation.
-- Service: business logic.
-- Controller: HTTP request and response handling.
-- Routes: endpoint definitions and middleware.
+## 4. Foundation Progress
 
-## 5. User Roles and Permissions
+### Project configuration
+
+- [x] Node.js project initialized.
+- [x] Package name configured as `student-lms-api`.
+- [x] ES Modules enabled.
+- [x] Express 5 installed.
+- [x] Mongoose installed.
+- [x] dotenv installed.
+- [x] Package lock file present.
+- [x] Development script configured.
+- [x] Production start script configured.
+- [x] ESLint configured.
+- [x] Prettier configured.
+- [x] Git repository initialized.
+- [x] `.gitignore` created.
+- [x] `.env.example` created.
+
+### Application foundation
+
+- [x] Express application created in `src/app.js`.
+- [x] JSON request parsing configured.
+- [x] CORS middleware configured.
+- [x] Basic health-check route created.
+- [x] Not-found middleware created.
+- [x] Central error middleware created.
+- [x] Reusable success-response function created.
+- [x] MongoDB connection function created.
+- [x] Server startup function created.
+- [x] Database connection is awaited before starting the server.
+
+### Verification still required
+
+- [ ] Review and clean `.gitignore` future-file entries.
+- [ ] Change `.env.example` database name from `lernzora` to `student-lms`.
+- [ ] Confirm local `.env` configuration.
+- [ ] Confirm MongoDB service or Atlas connection.
+- [ ] Run the server successfully.
+- [ ] Test health-check route in Postman.
+- [ ] Test unknown-route response in Postman.
+- [ ] Test error middleware.
+- [ ] Run `npm run check` and fix any issues.
+
+**Important:** Source code being present does not mean it has passed runtime testing.
+
+## 5. Reusable Functions and Middleware
+
+### Success response
+
+File: `src/shared/utils/apiResponse.js`
+
+Current implementation:
+
+- [x] Reusable success-response function.
+- [x] Supports HTTP status code.
+- [x] Supports response message.
+- [x] Supports response data.
+- [ ] Test it through a controller.
+
+Current response format:
+
+```json
+{
+  "status": true,
+  "message": "Operation successful",
+  "data": null
+}
+```
+
+### Not-found middleware
+
+File: `src/middlewares/notFound.middleware.js`
+
+- [x] Detects unmatched routes.
+- [x] Creates a 404 error.
+- [x] Passes the error to the central error middleware.
+- [ ] Test using Postman.
+
+### Central error middleware
+
+File: `src/middlewares/error.middleware.js`
+
+- [x] Receives errors through Express error handling.
+- [x] Handles HTTP status codes.
+- [x] Provides a default 500 response.
+- [x] Checks whether response headers have already been sent.
+- [ ] Test normal and unexpected errors.
+
+### Response consistency
+
+The current project uses `status` as the response boolean key. Keep this format consistent across success and error responses.
+
+## 6. Server and Database
+
+### Database connection
+
+File: `src/config/database.js`
+
+- [x] Mongoose imported.
+- [x] Reusable `connectDB()` function created.
+- [x] MongoDB connection uses `MONGODB_URI`.
+- [x] Connection errors are caught and rethrown.
+- [ ] Verify successful database connection locally.
+
+### Server startup
+
+File: `src/server.js`
+
+- [x] dotenv configuration loaded.
+- [x] Express application imported.
+- [x] Database connection imported.
+- [x] Database connection awaited before listening.
+- [x] Server startup error handling added.
+- [ ] Verify server startup locally.
+
+### Environment variables
+
+Expected local `.env`:
+
+```env
+NODE_ENV=development
+PORT=5000
+API_PREFIX=/api/v1
+
+MONGODB_URI=mongodb://127.0.0.1:27017/student-lms
+
+CORS_ORIGIN=http://localhost:5173
+```
+
+Do not commit `.env` or real credentials.
+
+## 7. User Roles and Permissions
 
 Three roles:
 
-| Role | Permissions |
-|---|---|
-| Student | Register, verify email, log in and use student features. |
-| Trainer | Create and manage their own assignments and review their submissions. |
-| Admin | Manage users, promote students to trainers and manage all assignments and submissions. |
+| Role    | Permissions                                                                            |
+| ------- | -------------------------------------------------------------------------------------- |
+| Student | Register, verify email, log in and use student features.                               |
+| Trainer | Create and manage own assignments and review submissions for own assignments.          |
+| Admin   | Manage users, promote students to trainers and manage all assignments and submissions. |
 
-Security rules:
+Business rules:
 
 - Public signup always creates a student.
-- A user cannot choose their role during signup.
-- The initial admin is created through a secure seed script.
+- Users cannot choose their role during public signup.
+- Initial admin is created through a secure seed script.
 - Only admins can promote students to trainers.
-- Only trainers and admins can create assignments.
-- Authorization must be enforced by the backend.
+- Trainers and admins can create assignments.
+- Trainers can review submissions for assignments they created.
+- Admins can review all submissions.
+- Students can access only their own submissions.
 
-## 6. Today's Development Sprint
+## 8. Backend Development Roadmap
 
-### Feature 1 — MongoDB and User Model
+### Feature 1 — Complete Server and Database Setup
 
-Status: NOT STARTED
+**Status: IMPLEMENTED — TESTING PENDING**
 
-- [ ] Validate environment variables.
-- [ ] Connect Express application to MongoDB.
-- [ ] Create User Mongoose model.
-- [ ] Define username/full name and email fields.
-- [ ] Define password hash field.
-- [ ] Define role field.
-- [ ] Define email verification status.
-- [ ] Configure database indexes.
-- [ ] Review model and test database connection.
+- [x] Express application.
+- [x] Database connection function.
+- [x] Server startup.
+- [x] Health-check route.
+- [x] Not-found middleware.
+- [x] Error middleware.
+- [x] Local server test.
+- [x] MongoDB connection test.
+- [ ] Postman verification.
 
-### Feature 2 — Student Signup
+### Feature 2 — User Model
 
-Status: NOT STARTED
+**Status: NOT STARTED**
 
-- [ ] Create signup validation using Zod.
+- [ ] Understand Mongoose schemas and models.
+- [ ] Create User schema.
+- [ ] Add full name.
+- [ ] Add email.
+- [ ] Add password hash.
+- [ ] Add role.
+- [ ] Add email verification status.
+- [ ] Configure required fields and basic validation.
+- [ ] Configure unique email index.
+- [ ] Test saving and retrieving a user.
+
+### Feature 3 — Student Signup
+
+**Status: NOT STARTED**
+
+- [ ] Understand request body and controller flow.
+- [ ] Create signup route.
 - [ ] Validate required fields.
-- [ ] Validate email format.
-- [ ] Validate password requirements.
+- [ ] Validate email.
+- [ ] Validate password.
 - [ ] Check duplicate email.
-- [ ] Hash password using Argon2id.
+- [ ] Hash password using Argon2.
 - [ ] Create student in MongoDB.
 - [ ] Set email verification status to false.
 - [ ] Return safe user information.
-- [ ] Test signup through Postman.
+- [ ] Test using Postman.
 
-### Feature 3 — Email Verification Using OTP
+### Feature 4 — Email Verification Using OTP
 
-Status: NOT STARTED
+**Status: NOT STARTED**
 
-- [ ] Generate cryptographically secure OTP.
-- [ ] Hash OTP before storing it.
-- [ ] Store OTP expiration.
-- [ ] Separate OTP purposes.
+- [ ] Understand OTP generation.
+- [ ] Generate secure OTP.
+- [ ] Store hashed OTP.
+- [ ] Configure OTP expiration.
 - [ ] Configure Nodemailer.
-- [ ] Send verification OTP through email.
+- [ ] Send verification email.
 - [ ] Validate submitted OTP.
-- [ ] Enforce OTP expiration.
+- [ ] Handle incorrect and expired OTP.
 - [ ] Prevent OTP reuse.
-- [ ] Implement resend OTP with rate limiting.
-- [ ] Mark user email as verified.
-- [ ] Test successful and unsuccessful verification.
+- [ ] Implement resend OTP.
+- [ ] Mark email as verified.
+- [ ] Test using Postman.
 
-### Feature 4 — Student Login
+### Feature 5 — Student Login
 
-Status: NOT STARTED
+**Status: NOT STARTED**
 
-- [ ] Create login validation.
+- [ ] Create login route.
 - [ ] Validate email and password.
 - [ ] Find user in MongoDB.
-- [ ] Verify email verification status.
-- [ ] Compare password using Argon2id.
+- [ ] Check email verification.
+- [ ] Compare password using Argon2.
+- [ ] Understand JWT fundamentals.
 - [ ] Generate JWT using jose.
-- [ ] Return safe user information and access token.
-- [ ] Test invalid credentials and successful login.
+- [ ] Return safe user information and token.
+- [ ] Test login scenarios.
 
-### Feature 5 — Forgot and Reset Password
+### Feature 6 — Forgot and Reset Password
 
-Status: NOT STARTED
+**Status: NOT STARTED**
 
-- [ ] Create forgot-password validation.
-- [ ] Request password-reset OTP.
-- [ ] Generate and hash reset OTP.
-- [ ] Store OTP with expiration and attempt limits.
-- [ ] Send reset OTP through email.
+- [ ] Create forgot-password route.
+- [ ] Generate reset OTP.
+- [ ] Store hashed OTP and expiration.
+- [ ] Send reset email.
 - [ ] Verify reset OTP.
 - [ ] Validate new password.
-- [ ] Hash new password using Argon2id.
+- [ ] Hash new password.
 - [ ] Update password in MongoDB.
 - [ ] Prevent OTP reuse.
-- [ ] Test password reset and login with new password.
+- [ ] Test password reset.
 
-### Feature 6 — Initial Admin Creation
+### Feature 7 — Initial Admin Creation
 
-Status: NOT STARTED
+**Status: NOT STARTED**
 
-- [ ] Create secure admin seed script.
-- [ ] Read admin details from environment variables.
-- [ ] Validate admin input.
+- [ ] Understand Node.js seed scripts.
+- [ ] Create admin seed script.
+- [ ] Read admin credentials from environment variables.
 - [ ] Hash admin password.
 - [ ] Create admin user.
 - [ ] Prevent duplicate admin creation.
-- [ ] Verify admin can log in.
-- [ ] Test seed script.
+- [ ] Test admin login.
 
-### Feature 7 — Promote Student to Trainer
+### Feature 8 — Promote Student to Trainer
 
-Status: NOT STARTED
+**Status: NOT STARTED**
 
-- [ ] Create admin-only promotion endpoint.
-- [ ] Authenticate requester.
-- [ ] Authorize admin role.
+- [ ] Create admin-only endpoint.
+- [ ] Understand authentication middleware.
+- [ ] Understand authorization middleware.
 - [ ] Validate target user ID.
 - [ ] Find target student.
-- [ ] Prevent invalid role transitions.
-- [ ] Update student role to trainer.
+- [ ] Update role to trainer.
 - [ ] Return safe user information.
 - [ ] Test admin and non-admin access.
 
-### Feature 8 — Trainer Creates Assignment
+### Feature 9 — Trainer Creates Assignment
 
-Status: NOT STARTED
+**Status: NOT STARTED**
 
-- [ ] Create Assignment Mongoose model.
-- [ ] Define assignment validation using Zod.
+- [ ] Create Assignment model.
+- [ ] Understand assignment fields.
 - [ ] Define title and description.
-- [ ] Define instructions and deadline.
-- [ ] Define assignment lifecycle status.
-- [ ] Implement assignment creation service.
-- [ ] Store trainer as assignment creator.
-- [ ] Protect assignment creation endpoint.
-- [ ] Allow trainers and admins only.
-- [ ] Test successful and unsuccessful requests.
+- [ ] Define instructions.
+- [ ] Define deadline.
+- [ ] Define assignment status.
+- [ ] Create assignment service.
+- [ ] Create assignment controller.
+- [ ] Create assignment routes.
+- [ ] Store creator's user ID.
+- [ ] Allow trainers and admins.
+- [ ] Test using Postman.
 
-## 7. Initial API Endpoint Plan
+## 9. Initial API Endpoint Plan
 
-| Method | Endpoint | Access |
-|---|---|---|
-| POST | `/api/v1/auth/signup` | Public |
-| POST | `/api/v1/auth/verify-email` | Public |
-| POST | `/api/v1/auth/resend-otp` | Public |
-| POST | `/api/v1/auth/login` | Public |
-| POST | `/api/v1/auth/forgot-password` | Public |
-| POST | `/api/v1/auth/reset-password` | Public |
-| POST | `/api/v1/auth/change-password` | Authenticated |
-| PATCH | `/api/v1/admin/users/:userId/promote-to-trainer` | Admin |
-| POST | `/api/v1/assignments` | Trainer/Admin |
+| Method | Endpoint                                         | Access        |
+| ------ | ------------------------------------------------ | ------------- |
+| POST   | `/api/v1/auth/signup`                            | Public        |
+| POST   | `/api/v1/auth/verify-email`                      | Public        |
+| POST   | `/api/v1/auth/resend-otp`                        | Public        |
+| POST   | `/api/v1/auth/login`                             | Public        |
+| POST   | `/api/v1/auth/forgot-password`                   | Public        |
+| POST   | `/api/v1/auth/reset-password`                    | Public        |
+| POST   | `/api/v1/auth/change-password`                   | Authenticated |
+| PATCH  | `/api/v1/admin/users/:userId/promote-to-trainer` | Admin         |
+| POST   | `/api/v1/assignments`                            | Trainer/Admin |
 
-## 8. Security Requirements
+## 10. Security Requirements
 
-- [ ] Passwords must never be stored in plaintext.
-- [ ] Use Argon2id for password hashing.
-- [ ] Never store plaintext OTPs in the database.
+- [ ] Never store plaintext passwords.
+- [ ] Hash passwords using Argon2.
+- [ ] Never store plaintext OTPs.
 - [ ] Enforce OTP expiration and attempt limits.
 - [ ] Prevent OTP reuse.
-- [ ] Keep JWT secrets outside source code.
-- [ ] Validate environment variables at startup.
-- [ ] Validate incoming API requests.
-- [ ] Implement authentication middleware.
-- [ ] Implement role-based authorization.
-- [ ] Avoid exposing sensitive user information.
-- [ ] Use appropriate rate limits.
-- [ ] Protect admin operations.
+- [ ] Keep JWT secrets in environment variables.
+- [ ] Prevent public admin registration.
+- [ ] Validate incoming request data.
+- [ ] Protect authenticated routes.
+- [ ] Enforce role-based permissions.
+- [ ] Do not expose password hashes or OTP data.
 - [ ] Never commit `.env` or real secrets.
 
-## 9. Postman Testing Plan
+Security features will be introduced step by step as their related concepts are learned.
 
-Automated testing is deferred initially. Manual API testing through Postman is the first testing milestone.
+## 11. Postman Testing Plan
+
+### Server and middleware
+
+- [ ] Test health-check endpoint.
+- [ ] Test unknown route.
+- [ ] Test error response.
+- [ ] Test success response format.
 
 ### Authentication
 
@@ -322,26 +442,25 @@ Automated testing is deferred initially. Manual API testing through Postman is t
 - [ ] Signup with invalid email.
 - [ ] Signup with weak password.
 - [ ] Signup with duplicate email.
-- [ ] Verify email with correct OTP.
-- [ ] Verify email with incorrect OTP.
-- [ ] Verify email with expired OTP.
+- [ ] Verify correct OTP.
+- [ ] Reject incorrect OTP.
+- [ ] Reject expired OTP.
 - [ ] Resend OTP.
 - [ ] Login with correct credentials.
-- [ ] Login with incorrect credentials.
-- [ ] Login before email verification.
+- [ ] Reject incorrect credentials.
+- [ ] Reject login before email verification.
 - [ ] Request password reset.
-- [ ] Reset password with valid OTP.
-- [ ] Reject expired or reused reset OTP.
-- [ ] Login with new password.
+- [ ] Reset password successfully.
+- [ ] Login with the new password.
 
-### Admin and Trainer
+### Admin and trainer
 
 - [ ] Create initial admin.
 - [ ] Admin login.
 - [ ] Promote student to trainer.
 - [ ] Reject promotion by student.
 - [ ] Reject promotion by trainer.
-- [ ] Reject invalid target user ID.
+- [ ] Reject invalid user ID.
 
 ### Assignments
 
@@ -351,9 +470,9 @@ Automated testing is deferred initially. Manual API testing through Postman is t
 - [ ] Reject unauthenticated request.
 - [ ] Reject invalid assignment data.
 
-## 10. Later Development
+Automated testing is planned for a later stage. Manual Postman testing is the first testing milestone.
 
-These features are planned after the initial sprint:
+## 12. Later Development
 
 - Assignment listing and details.
 - Assignment editing and archiving.
@@ -361,18 +480,18 @@ These features are planned after the initial sprint:
 - Source code URL and live demo URL.
 - Trainer submission review.
 - Admin submission review.
-- Approval and rejection with written feedback.
-- Submission permissions and ownership checks.
-- Audit history for important assignment changes.
+- Approval and rejection with feedback.
+- Submission ownership and permissions.
+- Audit history.
 - Automated backend testing.
 - API documentation.
 - Deployment and production configuration.
 
-## 11. Frontend Plan
+## 13. Frontend Plan
 
-Target: Tomorrow, after the initial backend API is implemented and manually tested.
+Frontend development starts after the initial backend API is implemented and manually tested.
 
-Planned frontend stack:
+Planned stack:
 
 - React
 - TypeScript
@@ -392,35 +511,42 @@ Initial frontend features:
 - Trainer dashboard.
 - Admin dashboard.
 
-## 12. Development Rules
+## 14. Development Rules
 
-1. Implement one feature at a time.
-2. Understand the execution flow before writing code.
-3. Keep controllers thin and business logic in services.
-4. Validate incoming data.
-5. Handle errors consistently.
-6. Protect sensitive data.
-7. Review code before marking a feature complete.
-8. Test endpoints with Postman.
-9. Fix failed tests before moving forward.
-10. Update this document after every feature is implemented and reviewed.
+1. Build one feature at a time.
+2. Understand the concept before using it.
+3. Prefer simple code while learning backend fundamentals.
+4. Use reusable functions and middleware from the beginning.
+5. Keep controllers responsible for HTTP handling.
+6. Keep business logic in services when the feature requires it.
+7. Handle errors consistently.
+8. Protect sensitive information.
+9. Review code before marking features complete.
+10. Test endpoints with Postman.
+11. Fix failed tests before moving forward.
+12. Update this document after each completed feature.
 
-**Completion rule:** A feature is only marked COMPLETE after its implementation, code review and required manual tests have passed.
+**Completion rule:** A feature is marked COMPLETE only after implementation, code review, and required manual tests have passed.
 
 ---
 
 ## Current Overall Status
 
-**Foundation:** Configured, but review corrections and verification are pending.
+| Area                         | Status                                    |
+| ---------------------------- | ----------------------------------------- |
+| Project configuration        | Configured                                |
+| Express application          | Implemented                               |
+| MongoDB connection code      | Implemented, runtime verification pending |
+| Server startup               | Implemented, runtime verification pending |
+| Reusable response function   | Implemented                               |
+| Error middleware             | Implemented                               |
+| Not-found middleware         | Implemented                               |
+| User model                   | Not started                               |
+| Signup and authentication    | Not started                               |
+| OTP verification             | Not started                               |
+| Admin and trainer management | Not started                               |
+| Assignment creation          | Not started                               |
+| Postman testing              | Pending                                   |
+| Frontend                     | Planned                                   |
 
-**Authentication:** Not implemented.
-
-**Email verification:** Not implemented.
-
-**Admin and trainer management:** Not implemented.
-
-**Assignment creation:** Not implemented.
-
-**Postman testing:** Not started.
-
-**Frontend:** Planned for tomorrow.
+**Next task:** Run the server, verify the MongoDB connection, and test the health-check and middleware responses in Postman. Then build the User model.
